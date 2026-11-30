@@ -530,5 +530,173 @@
     "hi": "Say Hindi, English, Telugu or Marathi, or tap one.",
     "te": "Say Hindi, English, Telugu or Marathi, or tap one.",
     "mr": "Say Hindi, English, Telugu or Marathi, or tap one."
+  },
+  "mic.capLang": {
+    "en": "Tap a language or say it",
+    "hi": "Tap a language or say it",
+    "te": "Tap a language or say it",
+    "mr": "Tap a language or say it"
+  },
+  "mic.capAllow": {
+    "en": "Tap the mic to allow",
+    "hi": "माइक दबाकर Allow करो",
+    "te": "Allow చేయడానికి మైక్ నొక్కు",
+    "mr": "Allow करण्यासाठी माइक टॅप कर"
+  },
+  "mic.capName": {
+    "en": "Tap the mic and say your name",
+    "hi": "माइक दबाओ और अपना नाम बोलो",
+    "te": "మైక్ నొక్కి నీ పేరు చెప్పు",
+    "mr": "माइक टॅप करून तुझं नाव सांग"
+  },
+  "mic.capYes": {
+    "en": "Or just say “yes”",
+    "hi": "या बस “हाँ” बोलो",
+    "te": "లేదా “అవును” అని చెప్పు",
+    "mr": "किंवा फक्त “हो” म्हण"
+  },
+  "mic.capClass": {
+    "en": "Tap or say your class",
+    "hi": "दबाओ या अपनी क्लास बोलो",
+    "te": "నొక్కు లేదా నీ తరగతి చెప్పు",
+    "mr": "टॅप कर किंवा तुझी इयत्ता सांग"
+  },
+  "mic.capSubject": {
+    "en": "Tap or say a subject",
+    "hi": "दबाओ या विषय बोलो",
+    "te": "నొక్కు లేదా సబ్జెక్ట్ చెప్పు",
+    "mr": "टॅप कर किंवा विषय सांग"
+  },
+  "mic.capTopic": {
+    "en": "Tap or say a chapter",
+    "hi": "दबाओ या चैप्टर बोलो",
+    "te": "నొక్కు లేదా పాఠం చెప్పు",
+    "mr": "टॅप कर किंवा धडा सांग"
+  },
+  "mic.capMode": {
+    "en": "Tap or say “learn” or “practise”",
+    "hi": "दबाओ या “सीखो” या “प्रैक्टिस” बोलो",
+    "te": "నొక్కు లేదా “నేర్చుకో” / “ప్రాక్టీస్” అని చెప్పు",
+    "mr": "टॅप कर किंवा “शिक” किंवा “सराव” म्हण"
+  },
+  "mic.capLevel": {
+    "en": "Tap or say a level",
+    "hi": "दबाओ या लेवल बोलो",
+    "te": "నొక్కు లేదా లెవెల్ చెప్పు",
+    "mr": "टॅप कर किंवा लेव्हल सांग"
+  },
+  "mic.capExplain": {
+    "en": "Tap the mic and explain",
+    "hi": "माइक दबाओ और समझाओ",
+    "te": "మైక్ నొక్కి వివరించు",
+    "mr": "माइक टॅप करून समजावून सांग"
+  },
+  "mic.capListenLearn": {
+    "en": "Buddy is listening. Take your time.",
+    "hi": "Buddy सुन रहा है। आराम से बोलो।",
+    "te": "Buddy వింటున్నాడు. నెమ్మదిగా చెప్పు.",
+    "mr": "Buddy ऐकतोय. सावकाश सांग."
+  },
+  "mic.capAnswer": {
+    "en": "Tap the mic and answer",
+    "hi": "माइक दबाओ और जवाब दो",
+    "te": "మైక్ నొక్కి జవాబు చెప్పు",
+    "mr": "माइक टॅप करून उत्तर दे"
+  },
+  "mic.capListenCheck": {
+    "en": "Buddy is listening",
+    "hi": "Buddy सुन रहा है",
+    "te": "Buddy వింటున్నాడు",
+    "mr": "Buddy ऐकतोय"
+  },
+  "mic.capExam": {
+    "en": "Tap the mic and say it in English",
+    "hi": "माइक दबाओ और इंग्लिश में बोलो",
+    "te": "మైక్ నొక్కి ఇంగ్లీష్‌లో చెప్పు",
+    "mr": "माइक टॅप करून इंग्रजीत सांग"
+  },
+  "mic.capSave": {
+    "en": "Tap or say “save”",
+    "hi": "दबाओ या “सेव” बोलो",
+    "te": "నొక్కు లేదా “సేవ్” అని చెప్పు",
+    "mr": "टॅप कर किंवा “सेव्ह” म्हण"
+  },
+  "mic.capNext": {
+    "en": "Tap or say “next”",
+    "hi": "दबाओ या “आगे” बोलो",
+    "te": "నొక్కు లేదా “తర్వాత” అని చెప్పు",
+    "mr": "टॅप कर किंवा “पुढे” म्हण"
+  },
+  "mic.capSummary": {
+    "en": "Tap or say “next” or “done”",
+    "hi": "दबाओ या “आगे” या “हो गया” बोलो",
+    "te": "నొక్కు లేదా “తర్వాత” / “అయిపోయింది” అని చెప్పు",
+    "mr": "टॅप कर किंवा “पुढे” किंवा “झालं” म्हण"
+  },
+  "mic.thinking": {
+    "en": "Thinking…",
+    "hi": "सोच रहा हूँ…",
+    "te": "ఆలోచిస్తున్నాను…",
+    "mr": "विचार करतोय…"
+  },
+  "mic.typeHere": {
+    "en": "Type here",
+    "hi": "यहाँ टाइप करो",
+    "te": "ఇక్కడ టైప్ చేయి",
+    "mr": "इथे टाइप कर"
+  },
+  "a11y.back": {
+    "en": "Back",
+    "hi": "वापस",
+    "te": "వెనక్కి",
+    "mr": "मागे"
+  },
+  "a11y.hear": {
+    "en": "Hear it again",
+    "hi": "फिर से सुनो",
+    "te": "మళ్ళీ విను",
+    "mr": "पुन्हा ऐक"
+  },
+  "a11y.mic": {
+    "en": "Tap to speak to Buddy",
+    "hi": "Buddy से बात करने के लिए दबाओ",
+    "te": "Buddyతో మాట్లాడటానికి నొక్కు",
+    "mr": "Buddy शी बोलण्यासाठी टॅप कर"
+  },
+  "a11y.micStop": {
+    "en": "Buddy is listening. Tap to stop",
+    "hi": "Buddy सुन रहा है। रोकने के लिए दबाओ",
+    "te": "Buddy వింటున్నాడు. ఆపడానికి నొక్కు",
+    "mr": "Buddy ऐकतोय. थांबवण्यासाठी टॅप कर"
+  },
+  "a11y.keyboard": {
+    "en": "Type instead",
+    "hi": "टाइप करो",
+    "te": "టైప్ చేయి",
+    "mr": "टाइप कर"
+  },
+  "a11y.gotIt": {
+    "en": "Got it",
+    "hi": "सही",
+    "te": "సరైనది",
+    "mr": "बरोबर"
+  },
+  "a11y.notYet": {
+    "en": "Not yet",
+    "hi": "अभी नहीं",
+    "te": "ఇంకా లేదు",
+    "mr": "अजून नाही"
+  },
+  "learn.pickLevel": {
+    "en": "Demo: pick a level",
+    "hi": "Demo: लेवल चुनो",
+    "te": "Demo: లెవెల్ ఎంచుకో",
+    "mr": "Demo: लेव्हल निवड"
+  },
+  "practice.title": {
+    "en": "Practice",
+    "hi": "प्रैक्टिस",
+    "te": "ప్రాక్టీస్",
+    "mr": "सराव"
   }
 }
