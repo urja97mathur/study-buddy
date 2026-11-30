@@ -109,6 +109,13 @@ design/             approved screen designs (reference)
 
 Everything is stored in `localStorage` only (`sb.profile`, `sb.progress.sky-blue`, `sb.notes`). There are no accounts and no server-side data.
 
+## What's next
+
+- **Natural Indian voices with [Sarvam AI](https://www.sarvam.ai/).** Buddy currently speaks with the device's built-in voice, which can sound robotic, and some phones have no Telugu or Marathi voice. Because almost every line Buddy says is fixed text (in `content/`), these lines can be **pre-recorded once** with Sarvam's text-to-speech and shipped as audio files. Every student would then hear a natural Indian voice with no key needed at runtime. Lines with the student's name would keep the device voice.
+- **Better recognition for Telugu, Marathi and code-mixed speech** with Sarvam's speech-to-text, as an optional server-side upgrade (like the AI check) for a hosted version.
+- **More topics:** each chapter is a JSON file of subconcepts, key ideas and lexicon groups, and the app is already data-driven.
+- **A real parent update** over WhatsApp or SMS, once onboarding collects a parent's number with consent.
+
 ## Limitations (prototype)
 
 - One working topic. Other chapters show "Coming soon", and adding a topic means adding a JSON file and its lexicon groups.

@@ -106,3 +106,38 @@ describe('joinSegments (Android repeats)', () => {
     expect(joinSegments(['blue light', 'scatters more'])).toBe('blue light scatters more');
   });
 });
+
+import { pickVoice, scoreVoice, splitSentences } from '../src/voice/speak';
+
+describe('voice choice', () => {
+  const v = (name: string, lang: string, localService = true) => ({ name, lang, localService, voiceURI: name, default: false }) as SpeechSynthesisVoice;
+  const voices = [
+    v('Zarvox', 'en-US'),
+    v('Samantha', 'en-US'),
+    v('Rishi', 'en-IN'),
+    v('Google UK English Female', 'en-GB', false),
+    v('Lekha', 'hi-IN'),
+    v('Google हिन्दी', 'hi-IN', false),
+  ];
+  it('prefers Indian English, then Google voices; never novelty voices', () => {
+    expect(pickVoice(voices, 'en')?.name).toBe('Rishi');
+    expect(pickVoice(voices.filter((x) => x.lang !== 'en-IN'), 'en')?.name).toBe('Google UK English Female');
+    expect(scoreVoice(v('Zarvox', 'en-US'), 'en')).toBeLessThan(scoreVoice(v('Samantha', 'en-US'), 'en'));
+  });
+  it('prefers the Google Hindi voice, and stays silent with no voice for the language', () => {
+    expect(pickVoice(voices, 'hi')?.name).toBe('Google हिन्दी');
+    expect(pickVoice(voices, 'te')).toBeNull();
+    expect(pickVoice(voices, 'mr')).toBeNull();
+  });
+});
+
+describe('splitSentences', () => {
+  it('splits on . ! ? and the Hindi danda, keeping tiny bits together', () => {
+    expect(splitSentences('White light is a mix of seven colours, VIBGYOR. A prism splits it up. Now try!')).toEqual([
+      'White light is a mix of seven colours, VIBGYOR.',
+      'A prism splits it up. Now try!',
+    ]);
+    expect(splitSentences('हवा के कण बहुत छोटे होते हैं। इसलिए नीला दिखता है।')).toEqual(['हवा के कण बहुत छोटे होते हैं।', 'इसलिए नीला दिखता है।']);
+    expect(splitSentences('What is your name?')).toEqual(['What is your name?']);
+  });
+});

@@ -45,20 +45,51 @@ export function loadVoices(): Promise<SpeechSynthesisVoice[]> {
 
 const norm = (s: string) => s.toLowerCase().replace('_', '-');
 
+// Novelty/system voices that sound wrong for Buddy (macOS ships many of these).
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+
+/** Higher is better: clearer, more natural voices first. Exported for tests. */
+export function scoreVoice(v: Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'localService'>, lang: Lang): number {
+  const vl = norm(v.lang);
+  const code = norm(SPEECH_CODE[lang]);
+  if (vl !== code && !vl.startsWith(lang + '-') && vl !== lang) return -1; // wrong language
+  let score = vl === code ? 100 : 50;
+  if (lang === 'en') score += vl === 'en-in' ? 30 : vl === 'en-gb' ? 12 : vl === 'en-us' ? 8 : 0;
+  if (/google/i.test(v.name)) score += 25; // Chrome's network voices are the most natural
+  if (/natural|neural|enhanced|premium|online/i.test(v.name)) score += 20;
+  if (NOVELTY.test(v.name)) score -= 80;
+  return score;
+}
+
 /** Best voice for a language, or null when the device has none (then we stay silent). */
 export function pickVoice(voices: SpeechSynthesisVoice[], lang: Lang): SpeechSynthesisVoice | null {
-  const code = norm(SPEECH_CODE[lang]);
-  const exact = voices.filter((v) => norm(v.lang) === code);
-  if (exact.length) return exact.find((v) => /google/i.test(v.name)) || exact[0];
-  const prefix = voices.filter((v) => norm(v.lang).startsWith(lang + '-') || norm(v.lang) === lang);
-  if (!prefix.length) return null;
-  if (lang === 'en') {
-    for (const c of ['en-in', 'en-gb', 'en-us']) {
-      const v = prefix.find((x) => norm(x.lang) === c);
-      if (v) return v;
+  let best: SpeechSynthesisVoice | null = null;
+  let bestScore = 0;
+  for (const v of voices) {
+    const sc = scoreVoice(v, lang);
+    if (sc > bestScore) {
+      best = v;
+      bestScore = sc;
     }
   }
-  return prefix[0];
+  return best;
+}
+
+/**
+ * Split a line into sentences. Desktop Chrome stops Google voices after ~15 s, and
+ * shorter utterances also give natural pauses between sentences.
+ */
+export function splitSentences(text: string): string[] {
+  const parts = text.match(/[^.!?।]+[.!?।]+["'”’)]*|[^.!?।]+$/g) || [text];
+  const out: string[] = [];
+  for (const raw of parts) {
+    const p = raw.trim();
+    if (!p) continue;
+    // Keep very short bits ("Wow,") with the previous sentence.
+    if (out.length && p.length < 12) out[out.length - 1] += ' ' + p;
+    else out.push(p);
+  }
+  return out.length ? out : [text];
 }
 
 let generation = 0;
@@ -74,7 +105,9 @@ function speakOne(text: string, lang: Lang, gen: number): Promise<boolean> {
       const u = new SpeechSynthesisUtterance(text);
       u.voice = voice;
       u.lang = voice.lang;
-      u.rate = lang === 'en' ? 0.95 : 0.92;
+      // A touch slower and warmer: Buddy is an older-sibling friend, not an announcer.
+      u.rate = lang === 'en' ? 0.95 : 0.9;
+      u.pitch = 1.05;
       let settled = false;
       const finish = (ok: boolean) => {
         if (settled) return;
@@ -92,10 +125,17 @@ function speakOne(text: string, lang: Lang, gen: number): Promise<boolean> {
   });
 }
 
-/** Queue a line. Resolves when it has been spoken (or skipped). */
+/** Queue a line (spoken sentence by sentence). Resolves when it has been spoken (or skipped). */
 export function speak(text: string, lang: Lang): Promise<boolean> {
   const gen = generation;
-  const p = chain.then(() => speakOne(text, lang, gen));
+  const p = chain.then(async () => {
+    let any = false;
+    for (const sentence of splitSentences(text)) {
+      if (gen !== generation) return false;
+      any = (await speakOne(sentence, lang, gen)) || any;
+    }
+    return any;
+  });
   chain = p.then(
     () => {
       if (gen === generation) setSpeaking(false);
