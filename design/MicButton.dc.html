@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mic button</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Baloo+Tammudu+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 176px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-family: 'Baloo 2', 'Baloo Tammudu 2', system-ui, sans-serif; color: #0F2A5C">
+  <div style="display: flex; align-items: center; justify-content: center; gap: 30px; height: 100px">
+    <sc-if value="{{listening}}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 5px; width: 44px; justify-content: flex-end">
+        <div style="width: 6px; height: 10px; border-radius: 3px; background: #F0A878"></div>
+        <div style="width: 6px; height: 22px; border-radius: 3px; background: #D9661F"></div>
+        <div style="width: 6px; height: 32px; border-radius: 3px; background: #D9661F"></div>
+        <div style="width: 6px; height: 16px; border-radius: 3px; background: #F0A878"></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{isLink}}" hint-placeholder-val="{{ false }}">
+      <a href="{{href}}" aria-label="{{aria}}" style="width: 92px; height: 92px; border-radius: 46px; display: flex; align-items: center; justify-content: center; text-decoration: none; background: {{bg}}; box-shadow: {{ring}}">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+      </a>
+    </sc-if>
+    <sc-if value="{{isButton}}" hint-placeholder-val="{{ true }}">
+      <button type="button" aria-label="{{aria}}" style="width: 92px; height: 92px; border-radius: 46px; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; background: {{bg}}; box-shadow: {{ring}}">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+      </button>
+    </sc-if>
+    <sc-if value="{{listening}}" hint-placeholder-val="{{ false }}">
+      <div aria-hidden="true" style="display: flex; align-items: center; gap: 5px; width: 44px">
+        <div style="width: 6px; height: 16px; border-radius: 3px; background: #F0A878"></div>
+        <div style="width: 6px; height: 30px; border-radius: 3px; background: #D9661F"></div>
+        <div style="width: 6px; height: 20px; border-radius: 3px; background: #D9661F"></div>
+        <div style="width: 6px; height: 10px; border-radius: 3px; background: #F0A878"></div>
+      </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{hasCaption}}" hint-placeholder-val="{{ true }}">
+    <p style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 600; color: {{capColor}}">{{caption}}</p>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"listening":{"editor":"boolean","default":false},"caption":{"editor":null,"default":"Tap or say it"},"href":{"editor":null,"default":""},"$preview":{"width":390,"height":176}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var listening = this.props.listening === true || this.props.listening === 'true';
+    var href = this.props.href || '';
+    var caption = this.props.caption == null ? 'Tap or say it' : String(this.props.caption);
+    return {
+      listening: listening,
+      isLink: !!href,
+      isButton: !href,
+      href: href,
+      caption: caption,
+      hasCaption: caption !== '',
+      bg: listening ? '#D9661F' : '#2F6FE4',
+      ring: listening ? '0 0 0 10px #FFE6D5, 0 0 0 22px #FFF4EC' : '0 0 0 10px #E3F0FF',
+      capColor: listening ? '#A84A12' : '#0F2A5C',
+      aria: listening ? 'Buddy is listening. Tap to stop' : 'Tap to speak to Buddy'
+    };
+  }
+}
+</script>
+</body>
+</html>

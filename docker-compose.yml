@@ -1,0 +1,12 @@
+services:
+  study-buddy:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    # .env is optional: the app runs fully without it (offline keyword checker).
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

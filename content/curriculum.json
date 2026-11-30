@@ -1,0 +1,182 @@
+{
+  "_note": "NCERT chapter lists. Only chapters with a 'topic' are active in the prototype. Classes/subjects with no list show a 'coming soon' message and a shortcut to the demo chapter.",
+  "classes": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "subjects": [
+    "maths",
+    "science",
+    "sst"
+  ],
+  "chapters": {
+    "10": {
+      "science": {
+        "sections": [
+          {
+            "name": {
+              "en": "Physics",
+              "hi": "भौतिकी",
+              "te": "భౌతిక శాస్త్రం",
+              "mr": "भौतिकशास्त्र"
+            },
+            "chapters": [
+              {
+                "num": 9,
+                "title": "Light: Reflection and Refraction"
+              },
+              {
+                "num": 10,
+                "title": "The Human Eye and the Colourful World",
+                "topic": "sky-blue"
+              },
+              {
+                "num": 11,
+                "title": "Electricity"
+              },
+              {
+                "num": 12,
+                "title": "Magnetic Effects of Electric Current"
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Chemistry",
+              "hi": "रसायन",
+              "te": "రసాయన శాస్త్రం",
+              "mr": "रसायनशास्त्र"
+            },
+            "chapters": [
+              {
+                "num": 1,
+                "title": "Chemical Reactions and Equations"
+              },
+              {
+                "num": 2,
+                "title": "Acids, Bases and Salts"
+              },
+              {
+                "num": 3,
+                "title": "Metals and Non-metals"
+              },
+              {
+                "num": 4,
+                "title": "Carbon and its Compounds"
+              }
+            ]
+          },
+          {
+            "name": {
+              "en": "Biology",
+              "hi": "जीव विज्ञान",
+              "te": "జీవ శాస్త్రం",
+              "mr": "जीवशास्त्र"
+            },
+            "chapters": [
+              {
+                "num": 5,
+                "title": "Life Processes"
+              },
+              {
+                "num": 6,
+                "title": "Control and Coordination"
+              },
+              {
+                "num": 7,
+                "title": "How do Organisms Reproduce?"
+              },
+              {
+                "num": 8,
+                "title": "Heredity"
+              },
+              {
+                "num": 13,
+                "title": "Our Environment"
+              }
+            ]
+          }
+        ]
+      },
+      "maths": {
+        "sections": [
+          {
+            "name": {
+              "en": "Chapters",
+              "hi": "चैप्टर",
+              "te": "పాఠాలు",
+              "mr": "धडे"
+            },
+            "chapters": [
+              {
+                "num": 1,
+                "title": "Real Numbers"
+              },
+              {
+                "num": 2,
+                "title": "Polynomials"
+              },
+              {
+                "num": 3,
+                "title": "Pair of Linear Equations in Two Variables"
+              },
+              {
+                "num": 4,
+                "title": "Quadratic Equations"
+              },
+              {
+                "num": 5,
+                "title": "Arithmetic Progressions"
+              },
+              {
+                "num": 6,
+                "title": "Triangles"
+              },
+              {
+                "num": 7,
+                "title": "Coordinate Geometry"
+              },
+              {
+                "num": 8,
+                "title": "Introduction to Trigonometry"
+              },
+              {
+                "num": 9,
+                "title": "Some Applications of Trigonometry"
+              },
+              {
+                "num": 10,
+                "title": "Circles"
+              },
+              {
+                "num": 11,
+                "title": "Areas Related to Circles"
+              },
+              {
+                "num": 12,
+                "title": "Surface Areas and Volumes"
+              },
+              {
+                "num": 13,
+                "title": "Statistics"
+              },
+              {
+                "num": 14,
+                "title": "Probability"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "demoShortcut": {
+    "class": 10,
+    "subject": "science",
+    "chapter": 10,
+    "topic": "sky-blue"
+  }
+}

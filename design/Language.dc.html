@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>02 Language</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Baloo+Tammudu+2:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F6FE4}a:hover{color:#1F55B8}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; font-family: 'Baloo 2', 'Baloo Tammudu 2', system-ui, sans-serif; color: #0F2A5C; display: flex; flex-direction: column; overflow: hidden">
+  <div style="height: 64px; padding: 10px 16px 0; box-sizing: border-box; display: flex; align-items: center">
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #F2F7FE; display: flex; align-items: center; justify-content: center; text-decoration: none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F2A5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+  </div>
+  <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 26px">
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 24px">
+      <div style="position: relative; background: #E3F0FF; border-radius: 24px; padding: 12px 12px 12px 20px; display: flex; align-items: center; gap: 12px">
+        <p style="position: relative; margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; color: #0F2A5C"><span lang="hi">नमस्ते!</span> Hello! <span lang="te">నమస్కారం!</span></p>
+        <button type="button" aria-label="Hear it again" style="position: relative; flex: none; width: 44px; height: 44px; border-radius: 22px; border: 0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2F6FE4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+        </button>
+        <div aria-hidden="true" style="position: absolute; left: 50%; bottom: -8px; width: 18px; height: 18px; margin-left: -9px; background: #E3F0FF; transform: rotate(45deg); border-radius: 3px"></div>
+      </div>
+      <dc-import name="Buddy" mood="talk" size="150" hint-size="150px,177px"></dc-import>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: 0 20px">
+      <a href="MicAccess.dc.html" lang="hi" style="height: 120px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #C7DDF7; border-radius: 24px; box-shadow: 0 5px 0 #C7DDF7; text-decoration: none; color: #0F2A5C; font-size: 36px; line-height: 1.4; font-weight: 700">हिंदी</a>
+      <a href="MicAccess.dc.html" lang="en" style="height: 120px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #C7DDF7; border-radius: 24px; box-shadow: 0 5px 0 #C7DDF7; text-decoration: none; color: #0F2A5C; font-size: 32px; line-height: 1.4; font-weight: 700">English</a>
+      <a href="MicAccess.dc.html" lang="te" style="height: 120px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #C7DDF7; border-radius: 24px; box-shadow: 0 5px 0 #C7DDF7; text-decoration: none; color: #0F2A5C; font-size: 34px; line-height: 1.4; font-weight: 700">తెలుగు</a>
+      <a href="MicAccess.dc.html" lang="mr" style="height: 120px; display: flex; align-items: center; justify-content: center; background: #FFFFFF; border: 2px solid #C7DDF7; border-radius: 24px; box-shadow: 0 5px 0 #C7DDF7; text-decoration: none; color: #0F2A5C; font-size: 36px; line-height: 1.4; font-weight: 700">मराठी</a>
+    </div>
+  </div>
+  <dc-import name="MicButton" caption="Tap a language or say it" hint-size="390px,176px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

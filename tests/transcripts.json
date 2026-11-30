@@ -1,0 +1,414 @@
+{
+  "_note": "Each 'checker' case: run the transcript against the ideas of `target` (a subconcept id like s3, a check id like c4, or a practice id like p6) and expect exactly `covered` (order doesn't matter). 'stuck' cases expect stuck detection. 'parse' cases test name/class/yes-no parsing.",
+  "checker": [
+    {
+      "lang": "en",
+      "target": "s3",
+      "transcript": "due to scattering of light",
+      "covered": [],
+      "why": "The rote answer. Mentions scattering but not why blue. Buddy must ask 'but why blue?'"
+    },
+    {
+      "lang": "en",
+      "target": "s3",
+      "transcript": "blue light scatters more because it has a shorter wavelength",
+      "covered": [
+        "s3-i1",
+        "s3-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s3",
+      "transcript": "the tiny air particles scatter blue much more than red so blue light comes to our eyes from all over the sky",
+      "covered": [
+        "s3-i1",
+        "s3-i2",
+        "s3-i3"
+      ],
+      "why": "'tiny air particles' counts for s3-i2 (small particles is an accepted way to say it)"
+    },
+    {
+      "lang": "hi",
+      "target": "s3",
+      "transcript": "क्योंकि ब्लू लाइट की वेवलेंथ छोटी होती है तो हवा के कण उसे ज़्यादा बिखेरते हैं",
+      "covered": [
+        "s3-i1",
+        "s3-i2"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "s3",
+      "transcript": "Kyunki blue light ki wavelength chhoti hoti hai, toh air particles use zyada scatter karte hain",
+      "covered": [
+        "s3-i1",
+        "s3-i2"
+      ],
+      "why": "Typed Hinglish, as in the Learn screen design"
+    },
+    {
+      "lang": "te",
+      "target": "s3",
+      "transcript": "నీలి కాంతి ఎక్కువగా చెదిరిపోతుంది అందుకే ఆకాశం అంతటా నీలంగా కనిపిస్తుంది",
+      "covered": [
+        "s3-i1",
+        "s3-i3"
+      ]
+    },
+    {
+      "lang": "mr",
+      "target": "s3",
+      "transcript": "निळा प्रकाश जास्त विखुरला जातो कारण त्याची तरंगलांबी लहान असते",
+      "covered": [
+        "s3-i1",
+        "s3-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s1",
+      "transcript": "sunlight has seven colours and a prism splits them",
+      "covered": [
+        "s1-i1",
+        "s1-i2"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "s1",
+      "transcript": "धूप में सात रंग होते हैं",
+      "covered": [
+        "s1-i1"
+      ]
+    },
+    {
+      "lang": "te",
+      "target": "s1",
+      "transcript": "సూర్యకాంతిలో ఏడు రంగులు ఉంటాయి ప్రిజం వాటిని విడదీస్తుంది",
+      "covered": [
+        "s1-i1",
+        "s1-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s2",
+      "transcript": "tiny dust particles bounce the light in all directions",
+      "covered": [
+        "s2-i1",
+        "s2-i2"
+      ]
+    },
+    {
+      "lang": "te",
+      "target": "s2",
+      "transcript": "గాలిలో ఉన్న చిన్న కణాలు కాంతిని చెదరగొడతాయి",
+      "covered": [
+        "s2-i1",
+        "s2-i2"
+      ]
+    },
+    {
+      "lang": "mr",
+      "target": "s2",
+      "transcript": "हवेतले छोटे कण प्रकाश सगळ्या दिशांना विखुरतात",
+      "covered": [
+        "s2-i1",
+        "s2-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s4",
+      "transcript": "the light travels a longer distance so the blue scatters away and red reaches us",
+      "covered": [
+        "s4-i1",
+        "s4-i2",
+        "s4-i3"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "s4",
+      "transcript": "सूरज की रोशनी लंबा रास्ता तय करती है इसलिए लाल दिखता है",
+      "covered": [
+        "s4-i1",
+        "s4-i3"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s4",
+      "transcript": "the sky is scattered",
+      "covered": [],
+      "why": "Trap: 'scattered' must not count as RED, and there is no BLUE"
+    },
+    {
+      "lang": "en",
+      "target": "s5",
+      "transcript": "clouds have big water droplets that scatter all colours so they look white",
+      "covered": [
+        "s5-i1"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "s5",
+      "transcript": "in space there is no air so it looks black",
+      "covered": [
+        "s5-i2"
+      ]
+    },
+    {
+      "lang": "mr",
+      "target": "s5",
+      "transcript": "अवकाशात हवा नसते म्हणून आकाश काळं दिसतं",
+      "covered": [
+        "s5-i2"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "s5",
+      "transcript": "बादल की बूँदें बड़ी होती हैं इसलिए सफ़ेद दिखते हैं और अंतरिक्ष में हवा नहीं है तो काला दिखता है",
+      "covered": [
+        "s5-i1",
+        "s5-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "c1",
+      "transcript": "raindrops split the sunlight into colours",
+      "covered": [
+        "c1-i1",
+        "c1-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "c2",
+      "transcript": "because the dust scatters the light into our eyes",
+      "covered": [
+        "c2-i1",
+        "c2-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "c3",
+      "transcript": "yes because there is still air and it scatters blue light",
+      "covered": [
+        "c3-i1",
+        "c3-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "c4",
+      "transcript": "red scatters the least so it can be seen from far away even in fog",
+      "covered": [
+        "c4-i1",
+        "c4-i2"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "c4",
+      "transcript": "लाल रंग सबसे कम बिखरता है",
+      "covered": [
+        "c4-i1"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "c4",
+      "transcript": "कमरे में धूल है",
+      "covered": [],
+      "why": "Trap: 'कम' (less) must not match 'कमरे' (room)"
+    },
+    {
+      "lang": "te",
+      "target": "c5",
+      "transcript": "అంతరిక్షంలో గాలి లేదు అందుకే నల్లగా కనిపిస్తుంది",
+      "covered": [
+        "c5-i1",
+        "c5-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "p2",
+      "transcript": "scattering means tiny particles bounce light in all directions like the sunbeam in my room",
+      "covered": [
+        "p2-i1",
+        "p2-i2",
+        "p2-i3"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "p6",
+      "transcript": "because red light is scattered least and travels far",
+      "covered": [
+        "p6-i1",
+        "p6-i2"
+      ]
+    },
+    {
+      "lang": "hi",
+      "target": "p8",
+      "transcript": "काला दिखेगा क्योंकि चाँद पर हवा नहीं है",
+      "covered": [
+        "p8-i1",
+        "p8-i2"
+      ]
+    },
+    {
+      "lang": "en",
+      "target": "p9",
+      "transcript": "at sunset the light has a longer path so the blue gets scattered",
+      "covered": [
+        "p9-i1",
+        "p9-i2"
+      ]
+    }
+  ],
+  "stuck": [
+    {
+      "lang": "en",
+      "transcript": "um I don't know",
+      "stuck": true
+    },
+    {
+      "lang": "hi",
+      "transcript": "पता नहीं",
+      "stuck": true
+    },
+    {
+      "lang": "hi",
+      "transcript": "pata nahi yaar",
+      "stuck": true
+    },
+    {
+      "lang": "te",
+      "transcript": "నాకు తెలియదు",
+      "stuck": true
+    },
+    {
+      "lang": "mr",
+      "transcript": "मला माहीत नाही",
+      "stuck": true
+    },
+    {
+      "lang": "en",
+      "transcript": "blue light scatters more",
+      "stuck": false
+    }
+  ],
+  "parse": {
+    "name": [
+      {
+        "transcript": "my name is Ravi",
+        "name": "Ravi"
+      },
+      {
+        "transcript": "Urja",
+        "name": "Urja"
+      },
+      {
+        "transcript": "मेरा नाम उर्जा है",
+        "name": "उर्जा"
+      },
+      {
+        "transcript": "నా పేరు లక్ష్మి",
+        "name": "లక్ష్మి"
+      },
+      {
+        "transcript": "माझं नाव सई आहे",
+        "name": "सई"
+      },
+      {
+        "transcript": "hello",
+        "name": ""
+      }
+    ],
+    "class": [
+      {
+        "transcript": "tenth",
+        "cls": 10
+      },
+      {
+        "transcript": "class 9",
+        "cls": 9
+      },
+      {
+        "transcript": "10th class",
+        "cls": 10
+      },
+      {
+        "transcript": "दसवीं",
+        "cls": 10
+      },
+      {
+        "transcript": "मैं आठवीं में हूँ",
+        "cls": 8
+      },
+      {
+        "transcript": "పదో తరగతి",
+        "cls": 10
+      },
+      {
+        "transcript": "ఏడవ తరగతి",
+        "cls": 7
+      },
+      {
+        "transcript": "दहावी",
+        "cls": 10
+      },
+      {
+        "transcript": "सहावी",
+        "cls": 6
+      },
+      {
+        "transcript": "class 4",
+        "cls": null
+      }
+    ],
+    "yesNo": [
+      {
+        "transcript": "yes",
+        "answer": "yes"
+      },
+      {
+        "transcript": "haan sahi hai",
+        "answer": "yes"
+      },
+      {
+        "transcript": "हो",
+        "answer": "yes"
+      },
+      {
+        "transcript": "అవును",
+        "answer": "yes"
+      },
+      {
+        "transcript": "नहीं, सही नहीं",
+        "answer": "no"
+      },
+      {
+        "transcript": "नाही",
+        "answer": "no"
+      },
+      {
+        "transcript": "కాదు",
+        "answer": "no"
+      },
+      {
+        "transcript": "hmm",
+        "answer": null
+      }
+    ]
+  }
+}

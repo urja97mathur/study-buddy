@@ -1,0 +1,534 @@
+{
+  "language.confirm": {
+    "en": "Let's talk in English!",
+    "hi": "चलो हिंदी में बात करते हैं!",
+    "te": "తెలుగులో మాట్లాడుకుందాం!",
+    "mr": "चल, मराठीत बोलूया!"
+  },
+  "language.name": {
+    "en": "English",
+    "hi": "हिंदी",
+    "te": "తెలుగు",
+    "mr": "मराठी"
+  },
+  "mic.ask": {
+    "en": "I want to hear you. Tap Allow.",
+    "hi": "मुझे तुम्हारी बात सुननी है। Allow दबाओ।",
+    "te": "నువ్వు మాట్లాడేది నేను వినాలి. Allow నొక్కు.",
+    "mr": "मला तुझं बोलणं ऐकायचं आहे. Allow वर टॅप कर."
+  },
+  "mic.allow": {
+    "en": "Allow",
+    "hi": "Allow",
+    "te": "Allow",
+    "mr": "Allow"
+  },
+  "mic.blocked": {
+    "en": "I can't hear you. Turn the mic on in your browser settings, or type instead.",
+    "hi": "मुझे सुनाई नहीं दे रहा। ब्राउज़र सेटिंग्स में माइक चालू करो, या टाइप करो।",
+    "te": "నాకు వినిపించడం లేదు. బ్రౌజర్ సెట్టింగ్స్‌లో మైక్ ఆన్ చేయి, లేదా టైప్ చేయి.",
+    "mr": "मला ऐकू येत नाहीये. ब्राउझर सेटिंग्जमध्ये माइक चालू कर, किंवा टाइप कर."
+  },
+  "mic.typeInstead": {
+    "en": "Type instead",
+    "hi": "टाइप करो",
+    "te": "టైప్ చేయి",
+    "mr": "टाइप कर"
+  },
+  "mic.tap": {
+    "en": "Tap or say it",
+    "hi": "दबाओ या बोलो",
+    "te": "నొక్కు లేదా చెప్పు",
+    "mr": "टॅप कर किंवा सांग"
+  },
+  "mic.listening": {
+    "en": "Listening…",
+    "hi": "सुन रहा हूँ…",
+    "te": "వింటున్నాను…",
+    "mr": "ऐकतोय…"
+  },
+  "mic.send": {
+    "en": "Send",
+    "hi": "भेजो",
+    "te": "పంపు",
+    "mr": "पाठव"
+  },
+  "name.ask": {
+    "en": "What's your name?",
+    "hi": "तुम्हारा नाम क्या है?",
+    "te": "నీ పేరు ఏమిటి?",
+    "mr": "तुझं नाव काय आहे?"
+  },
+  "name.heard": {
+    "en": "I heard",
+    "hi": "मैंने सुना",
+    "te": "నేను విన్నది",
+    "mr": "मी ऐकलं"
+  },
+  "name.thatsMe": {
+    "en": "That's me",
+    "hi": "हाँ, यही",
+    "te": "అది నేనే",
+    "mr": "हो, मीच"
+  },
+  "name.sayAgain": {
+    "en": "Say again",
+    "hi": "फिर से बोलो",
+    "te": "మళ్ళీ చెప్పు",
+    "mr": "पुन्हा सांग"
+  },
+  "name.typeIt": {
+    "en": "Type your name",
+    "hi": "अपना नाम टाइप करो",
+    "te": "నీ పేరు టైప్ చేయి",
+    "mr": "तुझं नाव टाइप कर"
+  },
+  "hello.title": {
+    "en": "Hi {name}!",
+    "hi": "हाय {name}!",
+    "te": "హాయ్ {name}!",
+    "mr": "हाय {name}!"
+  },
+  "hello.sub": {
+    "en": "Let's learn together.",
+    "hi": "चलो, साथ में सीखते हैं।",
+    "te": "కలిసి నేర్చుకుందాం.",
+    "mr": "चल, एकत्र शिकूया."
+  },
+  "hello.notYou": {
+    "en": "Not you?",
+    "hi": "तुम नहीं हो?",
+    "te": "నువ్వు కాదా?",
+    "mr": "तू नाहीस?"
+  },
+  "class.ask": {
+    "en": "Which class are you in?",
+    "hi": "तुम किस क्लास में हो?",
+    "te": "నువ్వు ఏ తరగతి?",
+    "mr": "तू कोणत्या इयत्तेत आहेस?"
+  },
+  "class.label": {
+    "en": "Class",
+    "hi": "क्लास",
+    "te": "తరగతి",
+    "mr": "इयत्ता"
+  },
+  "class.confirm": {
+    "en": "Class {cls}, got it!",
+    "hi": "क्लास {cls}, समझ गया!",
+    "te": "{cls}వ తరగతి, సరే!",
+    "mr": "इयत्ता {cls}, समजलं!"
+  },
+  "class.range": {
+    "en": "Study Buddy is for classes 6 to 10 right now.",
+    "hi": "अभी Study Buddy क्लास 6 से 10 के लिए है।",
+    "te": "ప్రస్తుతం Study Buddy 6 నుంచి 10వ తరగతి వరకు.",
+    "mr": "सध्या Study Buddy इयत्ता 6 ते 10 साठी आहे."
+  },
+  "subject.ask": {
+    "en": "What shall we study?",
+    "hi": "आज क्या पढ़ें?",
+    "te": "ఈరోజు ఏం చదువుదాం?",
+    "mr": "आज काय शिकूया?"
+  },
+  "subject.maths": {
+    "en": "Maths",
+    "hi": "गणित",
+    "te": "గణితం",
+    "mr": "गणित"
+  },
+  "subject.science": {
+    "en": "Science",
+    "hi": "विज्ञान",
+    "te": "సైన్స్",
+    "mr": "विज्ञान"
+  },
+  "subject.sst": {
+    "en": "Social Science",
+    "hi": "सामाजिक विज्ञान",
+    "te": "సాంఘిక శాస్త్రం",
+    "mr": "सामाजिक शास्त्र"
+  },
+  "topic.ask": {
+    "en": "Pick a chapter.",
+    "hi": "एक चैप्टर चुनो।",
+    "te": "ఒక పాఠం ఎంచుకో.",
+    "mr": "एक धडा निवड."
+  },
+  "topic.soon": {
+    "en": "Coming soon",
+    "hi": "जल्द आ रहा है",
+    "te": "త్వరలో",
+    "mr": "लवकरच"
+  },
+  "topic.onlyThis": {
+    "en": "This chapter is coming soon. Try Chapter 10!",
+    "hi": "यह चैप्टर जल्द आएगा। चैप्टर 10 आज़माओ!",
+    "te": "ఈ పాఠం త్వరలో వస్తుంది. 10వ పాఠం ప్రయత్నించు!",
+    "mr": "हा धडा लवकरच येईल. धडा 10 करून बघ!"
+  },
+  "topic.tryClass10": {
+    "en": "These chapters are coming soon. Want to try Class 10 Science, Chapter 10?",
+    "hi": "ये चैप्टर जल्द आएँगे। क्लास 10 विज्ञान का चैप्टर 10 आज़माओगे?",
+    "te": "ఈ పాఠాలు త్వరలో వస్తాయి. 10వ తరగతి సైన్స్, 10వ పాఠం ప్రయత్నిస్తావా?",
+    "mr": "हे धडे लवकरच येतील. इयत्ता 10 विज्ञान, धडा 10 करून बघायचा?"
+  },
+  "mode.ask": {
+    "en": "Learn it, or practise it?",
+    "hi": "सीखना है या प्रैक्टिस करनी है?",
+    "te": "నేర్చుకుందామా, ప్రాక్టీస్ చేద్దామా?",
+    "mr": "शिकायचं की सराव करायचा?"
+  },
+  "mode.learn": {
+    "en": "Learn",
+    "hi": "सीखो",
+    "te": "నేర్చుకో",
+    "mr": "शिक"
+  },
+  "mode.learnSub": {
+    "en": "Explain it to Buddy",
+    "hi": "Buddy को समझाओ",
+    "te": "Buddyకి వివరించు",
+    "mr": "Buddy ला समजावून सांग"
+  },
+  "mode.practise": {
+    "en": "Practise",
+    "hi": "प्रैक्टिस",
+    "te": "ప్రాక్టీస్",
+    "mr": "सराव"
+  },
+  "mode.practiseSub": {
+    "en": "Answer questions",
+    "hi": "सवालों के जवाब दो",
+    "te": "ప్రశ్నలకు జవాబు చెప్పు",
+    "mr": "प्रश्नांची उत्तरं दे"
+  },
+  "level.ask": {
+    "en": "How tricky should it be?",
+    "hi": "कितना मुश्किल चाहिए?",
+    "te": "ఎంత కష్టంగా ఉండాలి?",
+    "mr": "किती अवघड हवं?"
+  },
+  "level.intro": {
+    "en": "Intro",
+    "hi": "शुरुआत",
+    "te": "మొదలు",
+    "mr": "सुरुवात"
+  },
+  "level.introSub": {
+    "en": "Start with the basics",
+    "hi": "बेसिक से शुरू करें",
+    "te": "బేసిక్స్‌తో మొదలుపెడదాం",
+    "mr": "मूलभूत गोष्टींपासून"
+  },
+  "level.intermediate": {
+    "en": "Intermediate",
+    "hi": "मीडियम",
+    "te": "మధ్యస్థం",
+    "mr": "मध्यम"
+  },
+  "level.intermediateSub": {
+    "en": "A step up",
+    "hi": "थोड़ा आगे",
+    "te": "ఇంకొంచెం ముందుకు",
+    "mr": "थोडं पुढे"
+  },
+  "level.advanced": {
+    "en": "Advanced",
+    "hi": "मुश्किल",
+    "te": "కష్టం",
+    "mr": "कठीण"
+  },
+  "level.advancedSub": {
+    "en": "Board-exam style questions",
+    "hi": "बोर्ड एग्ज़ाम जैसे सवाल",
+    "te": "బోర్డ్ పరీక్ష తరహా ప్రశ్నలు",
+    "mr": "बोर्ड परीक्षेसारखे प्रश्न"
+  },
+  "level.locked": {
+    "en": "Finish the level before this one to unlock it.",
+    "hi": "इसे खोलने के लिए पिछला लेवल पूरा करो।",
+    "te": "దీన్ని తెరవడానికి ముందు లెవెల్ పూర్తి చేయి.",
+    "mr": "हे उघडण्यासाठी आधीची लेव्हल पूर्ण कर."
+  },
+  "learn.youSaying": {
+    "en": "You're saying",
+    "hi": "तुम्हारी बात",
+    "te": "నువ్వు చెప్తున్నది",
+    "mr": "तुझं उत्तर"
+  },
+  "learn.aiOn": {
+    "en": "AI check: on",
+    "hi": "AI check: on",
+    "te": "AI check: on",
+    "mr": "AI check: on"
+  },
+  "learn.aiOff": {
+    "en": "AI check: key not set (offline checker)",
+    "hi": "AI check: key not set (offline checker)",
+    "te": "AI check: key not set (offline checker)",
+    "mr": "AI check: key not set (offline checker)"
+  },
+  "buddy.praise": {
+    "en": [
+      "Yes! You've got it.",
+      "Perfect, that's exactly it.",
+      "Wow, you explained that really well."
+    ],
+    "hi": [
+      "हाँ! तुम समझ गए।",
+      "बिल्कुल सही, यही बात है।",
+      "वाह, बहुत अच्छे से समझाया।"
+    ],
+    "te": [
+      "అవును! నీకు అర్థమైంది.",
+      "సరిగ్గా అదే!",
+      "వావ్, చాలా బాగా వివరించావు."
+    ],
+    "mr": [
+      "हो! तुला समजलं.",
+      "अगदी बरोबर, हेच तर.",
+      "वा, खूप छान समजावलंस."
+    ]
+  },
+  "buddy.gotIt": {
+    "en": "Good, you said: {idea}.",
+    "hi": "बढ़िया, तुमने बताया: {idea}।",
+    "te": "బాగుంది, నువ్వు చెప్పావు: {idea}.",
+    "mr": "छान, तू सांगितलंस: {idea}."
+  },
+  "buddy.tryAgain": {
+    "en": "Now try telling me again.",
+    "hi": "अब फिर से मुझे समझाओ।",
+    "te": "ఇప్పుడు మళ్ళీ నాకు చెప్పి చూడు.",
+    "mr": "आता पुन्हा मला सांगून बघ."
+  },
+  "buddy.moveOn": {
+    "en": "Good effort! Let's keep going. We'll come back to this one.",
+    "hi": "अच्छी कोशिश! आगे बढ़ते हैं, इसे बाद में फिर देखेंगे।",
+    "te": "మంచి ప్రయత్నం! ముందుకు వెళ్దాం, దీన్ని తర్వాత మళ్ళీ చూద్దాం.",
+    "mr": "छान प्रयत्न! पुढे जाऊया, हे नंतर पुन्हा बघू."
+  },
+  "check.counter": {
+    "en": "Question {n} of {total}",
+    "hi": "सवाल {n} / {total}",
+    "te": "ప్రశ్న {n} / {total}",
+    "mr": "प्रश्न {n} / {total}"
+  },
+  "check.takeTime": {
+    "en": "Take your time.",
+    "hi": "आराम से सोचो।",
+    "te": "నెమ్మదిగా ఆలోచించు.",
+    "mr": "वेळ घे, घाई नाही."
+  },
+  "check.label": {
+    "en": "Question",
+    "hi": "सवाल",
+    "te": "ప్రశ్న",
+    "mr": "प्रश्न"
+  },
+  "check.hear": {
+    "en": "Hear it",
+    "hi": "सुनो",
+    "te": "విను",
+    "mr": "ऐक"
+  },
+  "result.all": {
+    "en": "You got it! All {total} key ideas.",
+    "hi": "बिल्कुल सही! सारे {total} पॉइंट।",
+    "te": "సరిగ్గా చెప్పావు! అన్ని {total} విషయాలు.",
+    "mr": "बरोबर! सगळे {total} मुद्दे."
+  },
+  "result.some": {
+    "en": "Almost! You got {got} of {total}.",
+    "hi": "लगभग! {total} में से {got} सही।",
+    "te": "దాదాపు! {total}లో {got} సరిగ్గా చెప్పావు.",
+    "mr": "जवळजवळ! {total} पैकी {got} बरोबर."
+  },
+  "result.none": {
+    "en": "Let's look at this one together.",
+    "hi": "इसे साथ में देखते हैं।",
+    "te": "దీన్ని కలిసి చూద్దాం.",
+    "mr": "हे एकत्र बघूया."
+  },
+  "result.keyIdeas": {
+    "en": "Key ideas in your answer",
+    "hi": "तुम्हारे जवाब के मुख्य पॉइंट",
+    "te": "నీ జవాబులోని ముఖ్య విషయాలు",
+    "mr": "तुझ्या उत्तरातले मुख्य मुद्दे"
+  },
+  "result.notYet": {
+    "en": "Not yet. Let's look at this one together.",
+    "hi": "अभी नहीं। इसे साथ में देखते हैं।",
+    "te": "ఇంకా లేదు. దీన్ని కలిసి చూద్దాం.",
+    "mr": "अजून नाही. हे एकत्र बघूया."
+  },
+  "result.goOver": {
+    "en": "Go over it",
+    "hi": "फिर से समझो",
+    "te": "మళ్ళీ చూద్దాం",
+    "mr": "पुन्हा समजून घे"
+  },
+  "result.next": {
+    "en": "Next",
+    "hi": "आगे",
+    "te": "తర్వాత",
+    "mr": "पुढे"
+  },
+  "result.examAnswer": {
+    "en": "See exam answer",
+    "hi": "एग्ज़ाम वाला जवाब देखो",
+    "te": "పరీక్ష జవాబు చూడు",
+    "mr": "परीक्षेचं उत्तर बघ"
+  },
+  "practice.thinkAloud": {
+    "en": "Tell me how you thought about it.",
+    "hi": "मुझे बताओ, तुमने इसके बारे में कैसे सोचा?",
+    "te": "దీని గురించి నువ్వు ఎలా ఆలోచించావో చెప్పు.",
+    "mr": "तू याबद्दल कसा विचार केलास ते सांग."
+  },
+  "practice.done": {
+    "en": "Practice done! You got {got} of {total} key ideas.",
+    "hi": "प्रैक्टिस पूरी! {total} में से {got} पॉइंट सही।",
+    "te": "ప్రాక్టీస్ పూర్తి! {total}లో {got} విషయాలు సరిగ్గా.",
+    "mr": "सराव पूर्ण! {total} पैकी {got} मुद्दे बरोबर."
+  },
+  "exam.ask": {
+    "en": "Now say it the way you'd write it in your exam, in English.",
+    "hi": "अब वैसे बोलो जैसे एग्ज़ाम में लिखोगे, इंग्लिश में।",
+    "te": "ఇప్పుడు పరీక్షలో రాసినట్టు ఇంగ్లీష్‌లో చెప్పు.",
+    "mr": "आता परीक्षेत जसं लिहिशील तसं इंग्रजीत सांग."
+  },
+  "exam.title": {
+    "en": "Your exam answer",
+    "hi": "तुम्हारा एग्ज़ाम जवाब",
+    "te": "నీ పరీక్ష జవాబు",
+    "mr": "तुझं परीक्षेचं उत्तर"
+  },
+  "exam.sub": {
+    "en": "Your words, written neatly.",
+    "hi": "तुम्हारे ही शब्द, साफ़-साफ़ लिखे हुए।",
+    "te": "నీ మాటలే, చక్కగా రాసినవి.",
+    "mr": "तुझेच शब्द, नीट लिहिलेले."
+  },
+  "exam.save": {
+    "en": "Save to notes",
+    "hi": "नोट्स में सेव करो",
+    "te": "నోట్స్‌లో సేవ్ చేయి",
+    "mr": "नोट्समध्ये सेव्ह कर"
+  },
+  "exam.again": {
+    "en": "Say it again",
+    "hi": "फिर से बोलो",
+    "te": "మళ్ళీ చెప్పు",
+    "mr": "पुन्हा सांग"
+  },
+  "exam.saved": {
+    "en": "Saved to notes",
+    "hi": "नोट्स में सेव हो गया",
+    "te": "నోట్స్‌లో సేవ్ అయింది",
+    "mr": "नोट्समध्ये सेव्ह झालं"
+  },
+  "exam.tooShort": {
+    "en": "Tell me a bit more, like you'd write in the exam.",
+    "hi": "थोड़ा और बताओ, जैसे एग्ज़ाम में लिखते हो।",
+    "te": "ఇంకొంచెం చెప్పు, పరీక్షలో రాసినట్టు.",
+    "mr": "अजून थोडं सांग, परीक्षेत लिहितोस तसं."
+  },
+  "summary.kicker": {
+    "en": "Today's session",
+    "hi": "आज का सेशन",
+    "te": "ఈరోజు సెషన్",
+    "mr": "आजचं सत्र"
+  },
+  "summary.title": {
+    "en": "Great work today, {name}!",
+    "hi": "आज बढ़िया काम किया, {name}!",
+    "te": "ఈరోజు బాగా చేశావు, {name}!",
+    "mr": "आज छान काम केलंस, {name}!"
+  },
+  "summary.covered": {
+    "en": "You covered",
+    "hi": "आज तुमने सीखा",
+    "te": "నువ్వు నేర్చుకున్నవి",
+    "mr": "आज झालेले मुद्दे"
+  },
+  "summary.shaky": {
+    "en": "Still a bit shaky",
+    "hi": "अभी थोड़ा कच्चा है",
+    "te": "ఇంకా కొంచెం గందరగోళం",
+    "mr": "अजून थोडं कच्चं"
+  },
+  "summary.next": {
+    "en": "We'll start here next time.",
+    "hi": "अगली बार यहीं से शुरू करेंगे।",
+    "te": "వచ్చేసారి ఇక్కడి నుంచి మొదలుపెడదాం.",
+    "mr": "पुढच्या वेळी इथून सुरू करूया."
+  },
+  "summary.parent": {
+    "en": "Your parent's update is ready.",
+    "hi": "मम्मी-पापा के लिए अपडेट तैयार है।",
+    "te": "అమ్మానాన్నలకు అప్డేట్ రెడీ.",
+    "mr": "पालकांसाठी अपडेट तयार आहे."
+  },
+  "summary.playParent": {
+    "en": "Play parent update",
+    "hi": "अपडेट सुनो",
+    "te": "అప్డేట్ విను",
+    "mr": "अपडेट ऐका"
+  },
+  "summary.parentVoice": {
+    "en": "Hello! Today {name} studied {topic} on Study Buddy and explained {covered} of {total} ideas in their own words.",
+    "hi": "नमस्ते! आज {name} ने Study Buddy पर {topic} पढ़ा और {total} में से {covered} बातें अपने शब्दों में समझाईं।",
+    "te": "నమస్కారం! ఈరోజు {name} Study Buddyలో {topic} చదివి, {total}లో {covered} విషయాలను సొంత మాటల్లో వివరించారు.",
+    "mr": "नमस्कार! आज {name} ने Study Buddy वर {topic} चा अभ्यास केला आणि {total} पैकी {covered} मुद्दे स्वतःच्या शब्दांत समजावले."
+  },
+  "summary.nextLevel": {
+    "en": "Next level",
+    "hi": "अगला लेवल",
+    "te": "తర్వాతి లెవెల్",
+    "mr": "पुढची लेव्हल"
+  },
+  "summary.done": {
+    "en": "Done",
+    "hi": "हो गया",
+    "te": "అయిపోయింది",
+    "mr": "झालं"
+  },
+  "err.noisy": {
+    "en": "It's a bit noisy. Can you come closer and say it again?",
+    "hi": "थोड़ा शोर है। फ़ोन के पास आकर फिर से बोलोगे?",
+    "te": "కొంచెం శబ్దంగా ఉంది. ఫోన్ దగ్గరికి వచ్చి మళ్ళీ చెప్పు?",
+    "mr": "थोडा आवाज आहे. फोनजवळ येऊन पुन्हा सांगशील?"
+  },
+  "err.silence": {
+    "en": "Take your time. Tap the mic when you're ready.",
+    "hi": "आराम से। जब तैयार हो, माइक दबाओ।",
+    "te": "నెమ్మదిగా. రెడీ అయినప్పుడు మైక్ నొక్కు.",
+    "mr": "हळूहळू. तयार असशील तेव्हा माइक टॅप कर."
+  },
+  "err.didntGet": {
+    "en": "Sorry, I didn't catch that. Can you say it again?",
+    "hi": "माफ़ करना, ठीक से समझ नहीं आया। फिर से बोलोगे?",
+    "te": "క్షమించు, సరిగ్గా అర్థం కాలేదు. మళ్ళీ చెప్తావా?",
+    "mr": "माफ कर, नीट समजलं नाही. पुन्हा सांगशील?"
+  },
+  "err.typeOffer": {
+    "en": "You can also type it below.",
+    "hi": "चाहो तो नीचे टाइप भी कर सकते हो।",
+    "te": "కావాలంటే కింద టైప్ కూడా చేయొచ్చు.",
+    "mr": "खाली टाइप करायचं असेल तर तेही चालेल."
+  },
+  "err.noVoice": {
+    "en": "Voice doesn't work in this browser. Open Study Buddy in Chrome, or type your answers.",
+    "hi": "इस ब्राउज़र में आवाज़ काम नहीं करती। Chrome में खोलो, या टाइप करो।",
+    "te": "ఈ బ్రౌజర్‌లో వాయిస్ పనిచేయదు. Chromeలో తెరువు, లేదా టైప్ చేయి.",
+    "mr": "या ब्राउझरमध्ये आवाज चालत नाही. Chrome मध्ये उघड, किंवा टाइप कर."
+  },
+  "err.pickLang": {
+    "en": "Say Hindi, English, Telugu or Marathi, or tap one.",
+    "hi": "Say Hindi, English, Telugu or Marathi, or tap one.",
+    "te": "Say Hindi, English, Telugu or Marathi, or tap one.",
+    "mr": "Say Hindi, English, Telugu or Marathi, or tap one."
+  }
+}
