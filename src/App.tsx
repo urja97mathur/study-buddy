@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import './styles.css';
 import { Gallery } from './dev/Gallery';
+import { Debug } from './dev/Debug';
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash);
@@ -14,5 +15,9 @@ function useHash() {
 
 export function App() {
   const hash = useHash();
-  return <div className="app">{hash === '#gallery' ? <Gallery /> : <p style={{ padding: 24 }}>Study Buddy</p>}</div>;
+  return (
+    <div className="app">
+      {hash === '#gallery' ? <Gallery /> : hash === '#debug' ? <Debug /> : <p style={{ padding: 24 }}>Study Buddy</p>}
+    </div>
+  );
 }
