@@ -1,0 +1,108 @@
+// Extra parser/normaliser cases beyond tests/transcripts.json (choice screens, edge cases).
+import { describe, expect, it } from 'vitest';
+import { normalize } from '../src/lib/normalize';
+import { checkIdeas } from '../src/lib/checker';
+import {
+  parseChapter,
+  parseClassDetail,
+  parseCommand,
+  parseLanguage,
+  parseLevel,
+  parseMode,
+  parseName,
+  parseSubject,
+} from '../src/lib/parse';
+import { joinSegments } from '../src/voice/useSpeech';
+
+describe('normalize', () => {
+  it('strips nukta, ZWJ/ZWNJ, punctuation and converts native digits', () => {
+    expect(normalize('ज़्यादा')).toBe(normalize('ज्यादा'));
+    expect(normalize('क्लास १०')).toBe('क्लास 10');
+    expect(normalize('౧౦వ తరగతి')).toBe('10వ తరగతి');
+    expect(normalize('Hello, World!  I don’t know.')).toBe("hello world i don't know");
+    expect(normalize('रंग।')).toBe('रंग');
+  });
+});
+
+describe('whole-word and prefix rules', () => {
+  it('"no" does not match "now"', () => {
+    expect(checkIdeas('now the air', [{ id: 'x', match: [['AIR', 'NOT']] }])).toEqual([]);
+    expect(checkIdeas('there is no air', [{ id: 'x', match: [['AIR', 'NOT']] }])).toEqual(['x']);
+  });
+  it('prefix: scatter matches scattering, कण matches कणों', () => {
+    expect(checkIdeas('scattering', [{ id: 'x', match: [['SCATTER']] }])).toEqual(['x']);
+    expect(checkIdeas('हवा के कणों से', [{ id: 'x', match: [['PARTICLE']] }])).toEqual(['x']);
+  });
+});
+
+describe('name parsing extras', () => {
+  it('keeps two-word names, stops at connectors and fillers', () => {
+    expect(parseName("I'm urja mathur")).toBe('Urja Mathur');
+    expect(parseName('my name is Ravi and I am in class 10')).toBe('Ravi');
+    expect(parseName('Ravi hai')).toBe('Ravi');
+    expect(parseName('నేను రవి')).toBe('రవి');
+  });
+});
+
+describe('class range', () => {
+  it('flags out-of-range classes', () => {
+    expect(parseClassDetail('class 4')).toEqual({ cls: null, outOfRange: true });
+    expect(parseClassDetail('12th')).toEqual({ cls: null, outOfRange: true });
+    expect(parseClassDetail('banana')).toEqual({ cls: null, outOfRange: false });
+    expect(parseClassDetail('क्लास १०').cls).toBe(10);
+  });
+});
+
+describe('choice parsers', () => {
+  it('language', () => {
+    expect(parseLanguage('Hindi')).toBe('hi');
+    expect(parseLanguage('हिन्दी')).toBe('hi');
+    expect(parseLanguage('english please')).toBe('en');
+    expect(parseLanguage('తెలుగు')).toBe('te');
+    expect(parseLanguage('मराठी')).toBe('mr');
+    expect(parseLanguage('french')).toBe(null);
+  });
+  it('subject (social science is not science)', () => {
+    expect(parseSubject('social science')).toBe('sst');
+    expect(parseSubject('science')).toBe('science');
+    expect(parseSubject('विज्ञान')).toBe('science');
+    expect(parseSubject('गणित')).toBe('maths');
+    expect(parseSubject('సాంఘిక శాస్త్రం')).toBe('sst');
+  });
+  it('mode and level', () => {
+    expect(parseMode('I want to learn')).toBe('learn');
+    expect(parseMode('practice')).toBe('practise');
+    expect(parseMode('सराव')).toBe('practise');
+    expect(parseLevel('advanced')).toBe('advanced');
+    expect(parseLevel('मीडियम')).toBe('intermediate');
+    expect(parseLevel('మొదలు')).toBe('intro');
+  });
+  it('chapter by number, ordinal or keyword', () => {
+    const chapters = [
+      { num: 9, title: 'Light: Reflection and Refraction' },
+      { num: 10, title: 'The Human Eye and the Colourful World', topic: 'sky-blue' },
+      { num: 11, title: 'Electricity' },
+    ];
+    expect(parseChapter('chapter 10', chapters)).toBe(10);
+    expect(parseChapter('10', chapters)).toBe(10);
+    expect(parseChapter('दसवां चैप्टर', chapters)).toBe(10);
+    expect(parseChapter('why is the sky blue', chapters)).toBe(10);
+    expect(parseChapter('आसमान वाला', chapters)).toBe(10);
+    expect(parseChapter('ఆకాశం', chapters)).toBe(10);
+    expect(parseChapter('electricity', chapters)).toBe(11);
+    expect(parseChapter('chapter 9', chapters)).toBe(9);
+    expect(parseChapter('banana', chapters)).toBe(null);
+  });
+  it('commands', () => {
+    expect(parseCommand('next please', ['next', 'goOver'])).toBe('next');
+    expect(parseCommand('फिर से समझाओ', ['next', 'goOver'])).toBe('goOver');
+    expect(parseCommand('save it', ['save', 'sayAgain'])).toBe('save');
+  });
+});
+
+describe('joinSegments (Android repeats)', () => {
+  it('replaces when a segment extends the previous text', () => {
+    expect(joinSegments(['blue light', 'blue light scatters more'])).toBe('blue light scatters more');
+    expect(joinSegments(['blue light', 'scatters more'])).toBe('blue light scatters more');
+  });
+});
