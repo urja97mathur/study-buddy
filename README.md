@@ -4,6 +4,8 @@
 
 Study Buddy is a voice-first study companion for Indian students in Classes 6–10, many of them the first in their family to study in English. The student explains an idea to Buddy, a friendly older-sibling character, in **Hindi, English, Telugu, Marathi or a mix**. Buddy checks the explanation against a few key ideas, asks about what's missing, explains when they're stuck, and then helps them say it as an **English exam answer**.
 
+**Live demo:** https://study-buddy-two-lemon.vercel.app (open in Chrome and allow the microphone; add `?demo=1` to unlock all Learn levels)
+
 Built for the Scaler HackOS × Wispr hackathon (education theme). The prototype has one fully working topic: **Class 10 Science, Ch 10: "Why is the sky blue?"** (scattering of light). Its three levels have 5 subconcepts, 5 check questions and 9 practice questions, all in 4 languages.
 
 ![Onboarding: language, name, class, mode](docs/screenshots/onboarding.png)
@@ -42,6 +44,10 @@ docker compose up --build
 | `PORT` | `3000` | Server port |
 | `ANTHROPIC_API_KEY` | *(empty)* | Turns on the AI check. Without it the app uses the offline checker only. |
 | `ANTHROPIC_MODEL` | `claude-haiku-5-5` | Model for the AI check |
+
+### Vercel
+
+The repo deploys to Vercel as is: `vercel.json` builds the Vite app to `dist/`, and `api/health.js` / `api/evaluate.js` run the same API code as the Express server. Set `ANTHROPIC_API_KEY` in the project's environment variables to turn on the AI check there.
 
 ## Browser note
 
