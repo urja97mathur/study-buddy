@@ -16,6 +16,8 @@ interface Props {
   hideMic?: boolean;
   onOpenKeyboard?: () => void;
   onSubmitText?: (text: string) => void;
+  /** Shorter bar for screens that also have their own buttons. */
+  compact?: boolean;
   labels: { mic: string; micStop: string; keyboard: string; placeholder: string; send: string };
 }
 
@@ -28,6 +30,7 @@ export function MicButton({
   hideMic,
   onOpenKeyboard,
   onSubmitText,
+  compact,
   labels,
 }: Props) {
   const listening = state === 'listening';
@@ -46,7 +49,7 @@ export function MicButton({
   };
 
   return (
-    <div className="mic-wrap" style={typing ? { height: 'auto', padding: '14px 0 22px', gap: 14 } : undefined}>
+    <div className={`mic-wrap${compact ? ' compact' : ''}`} style={typing ? { height: 'auto', padding: '14px 0 22px', gap: 14 } : undefined}>
       {typing && (
         <form
           className="type-row"

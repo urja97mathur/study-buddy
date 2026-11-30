@@ -39,6 +39,8 @@ export interface FlowState {
 export type FlowAction =
   | { type: 'go'; screen: ScreenId; patch?: Partial<FlowState>; replace?: boolean }
   | { type: 'back' }
+  /** Pop back to an earlier screen (e.g. "Done" → Mode). */
+  | { type: 'backTo'; screen: ScreenId }
   | { type: 'patch'; patch: Partial<FlowState> }
   | { type: 'notYou' };
 
@@ -75,6 +77,11 @@ export function flowReducer(s: FlowState, a: FlowAction): FlowState {
       while (prev && SKIP_ON_BACK.includes(prev) && stack.length) prev = stack.pop();
       if (!prev || SKIP_ON_BACK.includes(prev)) return s;
       return { ...s, screen: prev, stack, dir: 'back', nav: s.nav + 1 };
+    }
+    case 'backTo': {
+      const i = s.stack.lastIndexOf(a.screen);
+      const stack = i >= 0 ? s.stack.slice(0, i) : s.stack;
+      return { ...s, screen: a.screen, stack, dir: 'back', nav: s.nav + 1 };
     }
     case 'patch':
       return { ...s, ...a.patch };

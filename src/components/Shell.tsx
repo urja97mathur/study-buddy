@@ -47,9 +47,12 @@ interface BubbleProps {
 }
 
 export function Bubble({ variant, text, sub, onHear, hearLabel, textStyle, lang }: BubbleProps) {
+  // Long lines (hints) shrink so the screen still fits on a phone.
+  const len = typeof text === 'string' ? text.length : 0;
+  const fit = variant === 'side' && len > 70 ? { fontSize: len > 140 ? 16 : len > 100 ? 17 : 19, lineHeight: 1.3 } : undefined;
   return (
     <div className={`bubble bubble-${variant}`}>
-      <p className="bubble-text" style={textStyle} lang={lang} aria-live="polite">
+      <p className="bubble-text" style={{ ...textStyle, ...fit }} lang={lang} aria-live="polite">
         {text}
         {sub && <span className="bubble-sub">{sub}</span>}
       </p>
