@@ -1,5 +1,5 @@
 // The explain loop for one subconcept (SPEC-learn-practise §2a, design/Learn.dc.html).
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Mood } from '../../components/Buddy';
 import { MicButton } from '../../components/MicButton';
 import { Bubble, Screen } from '../../components/Shell';
@@ -10,7 +10,8 @@ import { useBuddy, useOnce, wait } from '../../app/useBuddy';
 import { explainTurn, initialExplain, type ExplainState } from '../../flow/learn';
 import { aiCovered } from '../../lib/ai';
 import { useVoiceStep } from '../../voice/useVoiceStep';
-import { speak } from '../../voice/speak';
+import { cancelSpeech, speak } from '../../voice/speak';
+import { BulbIcon } from '../../components/icons';
 import { TopBar } from '../common';
 import { AiNote, BuddyRow, nextPraise, ProgressDots, SayingBox, useLoopMood } from './parts';
 
@@ -36,12 +37,48 @@ export function Explain({ topic, sub, index, total, onBack, onDone }: Props) {
   const { lang, ai } = useApp();
   const buddy = useBuddy(loc(sub.prompt, lang));
   const [mood, setMood] = useState<Mood | null>(null);
-  const [animate, setAnimate] = useState(false);
+  const [animating, setAnimating] = useState(false);
+  const [animRun, setAnimRun] = useState(0);
+  const [teaching, setTeaching] = useState(false);
   const [lastSaid, setLastSaid] = useState('');
   const [finished, setFinished] = useState(false);
   const st = useRef<ExplainState>(initialExplain());
+  const animTimer = useRef<number>();
+  const teachRun = useRef(0);
+  const busyRef = useRef(false); // student is talking or Buddy is checking
 
-  useOnce(() => void buddy.say(loc(sub.prompt, lang)));
+  /** Restart the visual's ~3s animation. */
+  const playVisual = () => {
+    setAnimRun((n) => n + 1);
+    setAnimating(true);
+    window.clearTimeout(animTimer.current);
+    animTimer.current = window.setTimeout(() => setAnimating(false), ANIMATE_MS);
+  };
+
+  const askLine = () => `${t('learn.yourTurn', lang)} ${loc(sub.prompt, lang)}`;
+
+  /** Teach first: explain with the animated visual, then ask the student to explain it back. */
+  const teach = async () => {
+    const run = ++teachRun.current;
+    const turnsBefore = st.current.turns;
+    cancelSpeech();
+    setTeaching(true);
+    setMood(null);
+    playVisual();
+    const explanation = loc(sub.hint, lang);
+    const spoken = await buddy.say(explanation);
+    // No voice for this language (or cut off): leave the text up long enough to read.
+    if (!spoken && !busyRef.current) await wait(Math.max(4000, explanation.length * 55));
+    if (run !== teachRun.current) return;
+    setTeaching(false);
+    if (busyRef.current || st.current.turns > turnsBefore) {
+      buddy.setLine(loc(sub.prompt, lang)); // they're already answering: don't talk over them
+      return;
+    }
+    void buddy.say(askLine());
+  };
+
+  useOnce(() => void teach());
 
   const voice = useVoiceStep({
     say: buddy.say,
@@ -69,8 +106,7 @@ export function Explain({ topic, sub, index, total, onBack, onDone }: Props) {
           await buddy.say(got + loc(d.ask.followUp, lang));
           setMood(null);
         } else if (d.kind === 'hint') {
-          setAnimate(true);
-          window.setTimeout(() => setAnimate(false), ANIMATE_MS);
+          playVisual();
           await Promise.all([buddy.say(loc(sub.hint, lang)), wait(ANIMATE_MS)]);
           buddy.setLine(`${loc(sub.hint, lang)} ${t('buddy.tryAgain', lang)}`);
           void speak(t('buddy.tryAgain', lang), lang);
@@ -87,6 +123,17 @@ export function Explain({ topic, sub, index, total, onBack, onDone }: Props) {
     },
   });
 
+  busyRef.current = voice.listening || voice.processing;
+
+  // Student started talking mid-explanation: stop teaching, show the question silently.
+  useEffect(() => {
+    if (voice.listening && teaching) {
+      teachRun.current++;
+      setTeaching(false);
+      buddy.setLine(loc(sub.prompt, lang));
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [voice.listening]);
   const buddyMood = useLoopMood(voice, mood);
   const title = loc(topic.title, lang);
 
@@ -98,8 +145,33 @@ export function Explain({ topic, sub, index, total, onBack, onDone }: Props) {
         chip={title}
         right={<ProgressDots total={total} current={index} label={t('check.counter', lang, { n: index + 1, total })} />}
       />
-      <Visual id={sub.visual} animate={animate} />
-      <div style={{ paddingTop: 12 }}>
+      <Visual key={animRun} id={sub.visual} animate={animating} />
+      <div style={{ flex: 'none', display: 'flex', justifyContent: 'flex-end', padding: '8px 20px 0' }}>
+        <button
+          type="button"
+          onClick={() => void teach()}
+          disabled={teaching || voice.listening || voice.processing || finished}
+          style={{
+            height: 44,
+            padding: '0 14px',
+            borderRadius: 22,
+            border: 0,
+            background: 'var(--sky-100)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 6,
+            cursor: 'pointer',
+            fontSize: 16,
+            fontWeight: 700,
+            color: 'var(--navy-900)',
+            opacity: teaching ? 0.5 : 1,
+          }}
+        >
+          <BulbIcon size={20} width={2.2} />
+          {t('learn.explainAgain', lang)}
+        </button>
+      </div>
+      <div style={{ paddingTop: 4 }}>
         <BuddyRow mood={buddyMood} size={96}>
           <Bubble variant="side" text={buddy.line} onHear={() => buddy.say(buddy.line)} hearLabel={t('a11y.hear', lang)} />
         </BuddyRow>

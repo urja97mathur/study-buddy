@@ -119,9 +119,9 @@ describe('voice choice', () => {
     v('Lekha', 'hi-IN'),
     v('Google हिन्दी', 'hi-IN', false),
   ];
-  it('prefers Indian English, then Google voices; never novelty voices', () => {
-    expect(pickVoice(voices, 'en')?.name).toBe('Rishi');
-    expect(pickVoice(voices.filter((x) => x.lang !== 'en-IN'), 'en')?.name).toBe('Google UK English Female');
+  it('prefers natural Google voices, then Indian English; never novelty voices', () => {
+    expect(pickVoice(voices, 'en')?.name).toBe('Google UK English Female');
+    expect(pickVoice(voices.filter((x) => !/google/i.test(x.name)), 'en')?.name).toBe('Rishi');
     expect(scoreVoice(v('Zarvox', 'en-US'), 'en')).toBeLessThan(scoreVoice(v('Samantha', 'en-US'), 'en'));
   });
   it('prefers the Google Hindi voice, and stays silent with no voice for the language', () => {

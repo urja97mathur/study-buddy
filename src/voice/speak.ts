@@ -55,7 +55,9 @@ export function scoreVoice(v: Pick<SpeechSynthesisVoice, 'name' | 'lang' | 'loca
   if (vl !== code && !vl.startsWith(lang + '-') && vl !== lang) return -1; // wrong language
   let score = vl === code ? 100 : 50;
   if (lang === 'en') score += vl === 'en-in' ? 30 : vl === 'en-gb' ? 12 : vl === 'en-us' ? 8 : 0;
-  if (/google/i.test(v.name)) score += 25; // Chrome's network voices are the most natural
+  // Chrome's Google voices sound far more natural than the old system voices (e.g. macOS
+  // "Rishi"), so a Google voice in any accent beats a robotic one in the exact accent.
+  if (/google/i.test(v.name)) score += 100;
   if (/natural|neural|enhanced|premium|online/i.test(v.name)) score += 20;
   if (NOVELTY.test(v.name)) score -= 80;
   return score;
