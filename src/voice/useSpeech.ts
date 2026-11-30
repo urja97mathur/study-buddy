@@ -184,9 +184,12 @@ export function useSpeech() {
 
   useEffect(() => () => abort(), [abort]);
 
+  const isActive = useCallback(() => recRef.current !== null, []);
+
   return {
     supported: recognitionSupported,
     listening,
+    isActive,
     /** Live text: final words plus the in-progress interim words. */
     finalText,
     interimText,

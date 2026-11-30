@@ -37,6 +37,11 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
   const [kbdOpen, setKbdOpen] = useState(false);
   const missesRef = useRef(0);
   const busy = useRef(false);
+  // Always call the latest handlers, even from a recognition session started earlier.
+  const onTextRef = useRef(onText);
+  onTextRef.current = onText;
+  const sayRef = useRef(say);
+  sayRef.current = say;
 
   const miss = useCallback(
     (line: string) => {
@@ -45,9 +50,9 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
       const parts = [line];
       if (missesRef.current >= 2 && !app.typing) parts.push(t('err.typeOffer', lang));
       const text = parts.filter(Boolean).join(' ');
-      if (text) void say(text);
+      if (text) void sayRef.current(text);
     },
-    [app.typing, lang, say],
+    [app.typing, lang],
   );
 
   const resetMisses = useCallback(() => {
@@ -61,7 +66,7 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
       busy.current = true;
       setProcessing(true);
       try {
-        const res = await onText(text, { typed, confidence });
+        const res = await onTextRef.current(text, { typed, confidence });
         if (res.ok) resetMisses();
         else miss(res.missLine ?? t('err.didntGet', lang));
       } finally {
@@ -69,7 +74,7 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
         setProcessing(false);
       }
     },
-    [onText, miss, resetMisses, lang],
+    [miss, resetMisses, lang],
   );
 
   const onOutcome = useCallback(
@@ -78,7 +83,7 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
       if (o.kind === 'error') {
         if (o.error === 'not-allowed' || o.error === 'unsupported') {
           app.enableTyping();
-          void say(t(o.error === 'unsupported' ? 'err.noVoice' : 'mic.blocked', lang));
+          void sayRef.current(t(o.error === 'unsupported' ? 'err.noVoice' : 'mic.blocked', lang));
           return;
         }
         return miss(t('err.didntGet', lang));
@@ -86,16 +91,16 @@ export function useVoiceStep({ say, onText, speechLang, ignoreConfidence, disabl
       if (!ignoreConfidence && o.confidence > 0 && o.confidence < LOW_CONFIDENCE) return miss(t('err.noisy', lang));
       void handle(o.transcript, false, o.confidence);
     },
-    [app, handle, ignoreConfidence, lang, miss, say],
+    [app, handle, ignoreConfidence, lang, miss],
   );
 
   const listen = useCallback(() => {
-    if (disabled || busy.current) return;
+    if (disabled || busy.current || speech.isActive()) return;
     speech.start(speechLang || SPEECH_CODE[lang], onOutcome);
   }, [disabled, lang, onOutcome, speech, speechLang]);
 
   const onTap = useCallback(() => {
-    if (speech.listening) speech.stop();
+    if (speech.isActive()) speech.stop();
     else listen();
   }, [listen, speech]);
 
