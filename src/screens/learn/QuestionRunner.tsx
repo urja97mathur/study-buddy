@@ -101,11 +101,15 @@ export function QuestionRunner({ question, n, total, thinkAloud, goOver, nextLab
       const [extra] = await Promise.all([aiCovered(ai, lang, question.q.en, combined, ideas), wait(600)]);
       const ids = union(checkIdeas(combined, ideas), extra);
       if (ids.length < ideas.length && thinkAloud && !retried.current) {
-        // Before showing the result: "Tell me how you thought about it." and listen once more.
+        // Heard fine, but ideas are missing: say so plainly (praise what they got), then listen once more.
         retried.current = true;
         firstAnswer.current = text;
         setMood('encourage');
-        void buddy.say(t('practice.thinkAloud', lang)).then(() => {
+        const got = ideas.find((i) => ids.includes(i.id));
+        const line = got
+          ? `${t('buddy.gotIt', lang, { idea: loc(got.label, lang) })} ${t('practice.thinkAloud', lang)}`
+          : t('practice.tryOnce', lang);
+        void buddy.say(line).then(() => {
           setMood(null);
           voice.listen();
         });
@@ -123,7 +127,7 @@ export function QuestionRunner({ question, n, total, thinkAloud, goOver, nextLab
       <Screen>
         <TopBar onBack={onBack} chip={counter} />
         <div className="body-center" style={{ gap: 22 }}>
-          <AskTop line={buddy.line} mood={buddyMood} onHear={() => buddy.say(buddy.line)} />
+          <AskTop line={buddy.line} mood={buddyMood} size={buddy.line.length > 60 ? 104 : 150} onHear={() => buddy.say(buddy.line)} />
           <QuestionCard en={question.q.en} local={qLocal} lang={lang} label={t('check.label', lang)} hearLabel={t('check.hear', lang)} onHear={hearQuestion} />
         </div>
         <SayingBox label={t('learn.youSaying', lang)} final={voice.listening ? voice.finalText : lastSaid} interim={voice.listening ? voice.interimText : ''} live={voice.listening} />

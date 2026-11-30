@@ -66,7 +66,7 @@ The repo deploys to Vercel as is: `vercel.json` builds the Vite app to `dist/`, 
    - **Explain loop:** Buddy asks the student to explain a subconcept. Coverage of the key ideas builds up across turns. Buddy says one thing they got right and asks about the first missing idea. If the student says "I don't know" / "पता नहीं" / "తెలియదు", or misses the same idea after 2 follow-ups, Buddy explains while the visual animates, gives one more try, then moves on and marks those ideas as *shaky*. It never traps a child in a loop.
    - **Check question** → result screen with a tick per key idea and a **Go over it** replay.
    - **Exam answer:** the student says it in English, and Buddy shows "your words, written neatly" with exam terms in bold. It can be saved to notes.
-   - **3 practice questions:** a partial answer gets *"Tell me how you thought about it"* and one more listen, and both answers are checked together.
+   - **3 practice questions:** if an answer misses an idea, Buddy says what they got right and that something is still missing (*"Good, you said: … But something is missing. Tell me the full answer once more."*), then listens once more and checks both answers together. This is different from the mic not catching them, which gets *"Sorry, I didn't catch that. Can you say it again?"*.
    - **Summary:** what they covered, what's still shaky, and a **playable parent update** (a preview; nothing is sent).
 3. **Practise:** pick any level → 3 questions with the same think-aloud retry → score.
 

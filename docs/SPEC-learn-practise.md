@@ -57,7 +57,7 @@ After the last subconcept of the level:
 
 ### 2d · Practice (end of level)
 
-The level's 3 practice questions, same screens as the check question (counter "Question 1 of 3"). If an answer misses ideas, before showing the result Buddy says `practice.thinkAloud` ("Tell me how you thought about it.") and listens once more; the checker runs on both transcripts combined. Then the result screen.
+The level's 3 practice questions, same screens as the check question (counter "Question 1 of 3"). If an answer misses ideas, before showing the result Buddy names one idea they got (`buddy.gotIt`) and says `practice.thinkAloud` ("But something is missing. Tell me the full answer once more."), or `practice.tryOnce` if they got none, and listens once more; the checker runs on both transcripts combined. Then the result screen.
 
 ### 2e · Summary (`Summary.dc.html`)
 
